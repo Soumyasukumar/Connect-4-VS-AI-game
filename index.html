@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DropFour</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <main class="app">
+        <header class="header">
+            <div class="title-row">
+                <h1 class="title">Drop<span>Four</span></h1>
+                <div class="header-icons">
+                    <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle sound"
+                        title="Sound On">🔊</button>
+                    <button id="help-btn" class="icon-btn" type="button" aria-label="How to play"
+                        title="How to play">?</button>
+                </div>
+            </div>
+            <p class="subtitle">Can you beat the AI?</p>
+        </header>
+
+        <!-- Scoreboard -->
+        <section class="scoreboard" aria-label="Scoreboard">
+            <div class="score-card win">
+                <span id="score-win-label" class="score-label">Wins</span>
+                <span id="score-wins" class="score-value">0</span>
+            </div>
+            <div class="score-card draw">
+                <span class="score-label">Draws</span>
+                <span id="score-draws" class="score-value">0</span>
+            </div>
+            <div class="score-card loss">
+                <span id="score-loss-label" class="score-label">Losses</span>
+                <span id="score-losses" class="score-value">0</span>
+            </div>
+        </section>
+
+        <!-- Mode, Difficulty & Who Starts -->
+        <section class="controls" aria-label="Game settings">
+            <div class="pill-switch" role="group" aria-label="Game mode">
+                <button id="mode-ai" class="pill-btn active" type="button">vs Computer</button>
+                <button id="mode-pvp" class="pill-btn" type="button">2 Players</button>
+            </div>
+
+            <div id="difficulty-switch" class="pill-switch" role="group" aria-label="AI difficulty">
+                <button class="pill-btn diff-btn" data-level="easy" type="button">Easy</button>
+                <button class="pill-btn diff-btn active" data-level="medium" type="button">Medium</button>
+                <button class="pill-btn diff-btn" data-level="hard" type="button">Hard</button>
+            </div>
+
+            <div class="starter-group">
+                <span class="starter-label">Who starts?</span>
+                <div class="pill-switch" role="group" aria-label="Who starts">
+                    <button id="start-p1" class="pill-btn active" type="button">You</button>
+                    <button id="start-p2" class="pill-btn" type="button">Computer</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="actions" aria-label="Game actions">
+            <button id="hint-btn" class="action-btn hint-btn" type="button">Hint</button>
+            <button id="undo-btn" class="action-btn undo-btn" type="button" disabled>Undo</button>
+            <button id="reset-btn" class="action-btn reset-btn" type="button">New Game</button>
+        </section>
+
+        <div id="status" class="status" aria-live="polite">
+            <span class="status-disc red"></span>
+            <span id="status-text">Your turn (Red)</span>
+        </div>
+
+        <div class="board-stage">
+            <!-- Hover preview disc row -->
+            <div id="preview-row" class="preview-row" aria-hidden="true"></div>
+
+            <!-- 7x6 Connect Four board -->
+            <div id="board" class="board" role="grid" aria-label="Connect Four board"></div>
+
+            <div class="board-feet" aria-hidden="true">
+                <span class="foot"></span>
+                <span class="foot"></span>
+            </div>
+        </div>
+
+        <p class="hint-text">Tap a column or press keys <strong>1–7</strong> to drop • Connect 4 in a row to win</p>
+    </main>
+
+    <!-- Welcome Guide Modal -->
+    <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+        <div class="modal-card">
+            <h2 id="guide-title" class="modal-title">Welcome to DropFour!</h2>
+            <ol class="guide-steps">
+                <li><span class="step-num">1</span> Pick a mode and level.</li>
+                <li><span class="step-num">2</span> Click a column to drop your disc.</li>
+                <li><span class="step-num">3</span> Connect four to win.</li>
+            </ol>
+            <button id="close-guide-btn" class="modal-btn" type="button">Let's Play!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
